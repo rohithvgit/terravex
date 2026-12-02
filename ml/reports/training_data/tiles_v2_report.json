@@ -1,0 +1,48 @@
+{
+  "stride": 128,
+  "guard_px": 256,
+  "min_gap_px_train_to_eval": 256,
+  "v1_train_tiles": 169,
+  "splits": {
+    "train_overlap": {
+      "tiles": 581,
+      "all": {
+        "road_px": 592223,
+        "ignore_px": 156863,
+        "road_share_of_labelled": 0.015617879250844544
+      },
+      "mtp": {
+        "road_px": 162023,
+        "ignore_px": 587063,
+        "road_share_of_labelled": 0.004321840390256935
+      }
+    },
+    "val": {
+      "tiles": 40,
+      "all": {
+        "road_px": 60071,
+        "ignore_px": 16559,
+        "road_share_of_labelled": 0.023060938292382645
+      },
+      "mtp": {
+        "road_px": 11468,
+        "ignore_px": 65162,
+        "road_share_of_labelled": 0.004486210028799685
+      }
+    },
+    "test": {
+      "tiles": 48,
+      "all": {
+        "road_px": 48284,
+        "ignore_px": 12523,
+        "road_share_of_labelled": 0.015410418405434691
+      },
+      "mtp": {
+        "road_px": 11992,
+        "ignore_px": 48815,
+        "road_share_of_labelled": 0.0038722431014368178
+      }
+    }
+  },
+  "note": "val/test tiles are identical to v1. Train windows overlap each other by 50% (so are NOT independent samples)."
+}

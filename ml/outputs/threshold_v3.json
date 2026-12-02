@@ -1,0 +1,27 @@
+{
+ "variant": "B_mtp_dilate1",
+ "threshold": 1.0,
+ "train_years": "both 2019+2024",
+ "predicted_road_share": {
+  "2019": 0.004606485448183641,
+  "2024": 0.004970171010022453
+ },
+ "share_ratio_2024_over_2019": 1.078950767549307,
+ "test_by_year_vs_osm": {
+  "2024": {
+   "precision": 0.7165086269378662,
+   "recall": 0.4914943277835846,
+   "f1": 0.5830448269844055,
+   "predicted_share": 0.0026561934500932693,
+   "base_rate": 0.0038722429890185595
+  },
+  "2019": {
+   "precision": 0.7872020602226257,
+   "recall": 0.3057037889957428,
+   "f1": 0.4403867721557617,
+   "predicted_share": 0.001503755571320653,
+   "base_rate": 0.0038722429890185595
+  }
+ },
+ "note": "agreement with OSM weak labels only; not accuracy"
+}

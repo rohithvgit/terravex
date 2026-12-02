@@ -1,0 +1,1 @@
+{"variant":"B_mtp_dilate1 (v3 both years)","threshold":0.5,"note":"v3 saved threshold was 1.0 (fp16 saturation in best-F1 search); 0.5 chosen by Claude as a neutral value; val/test F1 are flat between 0.33 and 0.9"}

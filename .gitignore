@@ -1,0 +1,31 @@
+# data and model files (large; rebuild with the scripts, or download from Drive)
+ml/data/
+*.tif
+*.tiff
+*.pt
+*.pth
+*.npz
+*.pbf
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# node
+node_modules/
+web/dist/
+
+# secrets and local settings
+.env
+.env.*
+*.key
+*.pem
+.claude/settings.local.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+web/public/_v2_backup/

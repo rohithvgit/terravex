@@ -1,0 +1,1354 @@
+{
+ "_note": "Consolidated feasibility measurements. NOT model metrics. OSM coverage is partial (3/16 major chunks, 0 minor, no history). gee_* entries are the corrected raw-band run (scale factor 1000). label_report/split_report/osm_pbf_meta are Phase 1 (no model metrics exist).",
+ "alignment": {
+  "pixel_ground_m": 9.30256542270055,
+  "osm_offset": {
+   "2024_vs_osm_current": {
+    "blocks_total": 10,
+    "blocks_confident": 0
+   },
+   "2018_vs_osm_current": {
+    "blocks_total": 10,
+    "blocks_confident": 0
+   },
+   "2018_vs_osm_2018": {
+    "skipped": "no OSM snapshot '2018'"
+   }
+  },
+  "epoch_registration": {
+   "blocks_total": 20,
+   "blocks_with_response_gt_0.05": 20,
+   "dx_px_median": -0.311186750559159,
+   "dy_px_median": -0.1748180270515718,
+   "dx_px_p5_p95": [
+    -0.357770375146481,
+    -0.2704021010002009
+   ],
+   "dy_px_p5_p95": [
+    -0.19683971372560904,
+    -0.12981034990176568
+   ],
+   "median_response": 0.5645668053766713,
+   "abs_shift_m_p95": 3.6929554237660076
+  },
+  "resolution_probe": {
+   "corr_downsampled_z15_vs_z14": 0.9947717467619933,
+   "rmse_gray_levels": 4.484272281121582,
+   "z15_energy_above_0.25cyc_per_px": 0.0018846583552658558,
+   "bicubic_upsampled_z14_energy_above_0.25cyc_per_px": 0.0018931897357106209,
+   "z14_energy_above_0.25cyc_per_px": 0.05354652926325798,
+   "interpretation_rule": "if z15 HF share ~= bicubic-upsampled z14 HF share, z15 is interpolated and adds no detail"
+  },
+  "naive_difference": {
+   "global_median_shift_rgb_2024_minus_2018": [
+    -31.0,
+    -35.0,
+    -39.0
+   ],
+   "pixels_abs_diff_gt_20_after_offset_removal": 0.4752945190709025,
+   "pixels_abs_diff_gt_40_after_offset_removal": 0.17426329728394951,
+   "road_pixels_abs_diff_gt_20": 0.44845571033032133,
+   "note": "Fractions of pixels whose RGB differs between two annual composites. They mix real change, season/composite differences, registration error and JPEG noise, so they are an UPPER BOUND on false alarms for naive differencing, not a measured error rate."
+  },
+  "global_offset_2024_px": [
+   0.0,
+   0.0
+  ]
+ },
+ "sharpness": {
+  "2018": {
+   "laplacian_variance": 443.8746337890625,
+   "gray_std": 22.390403747558594,
+   "energy_share_above_0.15cyc_px": 0.01668938621878624,
+   "energy_share_above_0.25cyc_px": 0.002842400223016739
+  },
+  "2024": {
+   "laplacian_variance": 15615.55859375,
+   "gray_std": 39.41987228393555,
+   "energy_share_above_0.15cyc_px": 0.16783294081687927,
+   "energy_share_above_0.25cyc_px": 0.05749252066016197
+  },
+  "laplacian_variance_ratio_2024_over_2018": 35.18011033982808
+ },
+ "width_detectability": {
+  "method": "permutation null on normalised |LoG| ridge response, 2024 composite, OSM current",
+  "pixel_ground_m": 9.30256542270055,
+  "global_offset_px_applied": [
+   0.0,
+   0.0
+  ],
+  "null_shifts": 12,
+  "nominal_false_positive_rate": 0.077,
+  "measured_false_positive_rate_leave_one_out": 0.081,
+  "ways_tested": 198,
+  "overall_detected_frac": 0.212,
+  "by_width_bin": [
+   {
+    "width_bin": "<4 m",
+    "ways": 1,
+    "length_km": 8.1,
+    "detected_frac": 0.0,
+    "detected_frac_length_weighted": 0.0,
+    "median_uplift": 0.9
+   },
+   {
+    "width_bin": "6-8 m",
+    "ways": 174,
+    "length_km": 461.1,
+    "detected_frac": 0.207,
+    "detected_frac_length_weighted": 0.211,
+    "median_uplift": 1.04
+   },
+   {
+    "width_bin": "8-10 m",
+    "ways": 17,
+    "length_km": 47.5,
+    "detected_frac": 0.235,
+    "detected_frac_length_weighted": 0.303,
+    "median_uplift": 1.01
+   },
+   {
+    "width_bin": "10-14 m",
+    "ways": 6,
+    "length_km": 21.0,
+    "detected_frac": 0.333,
+    "detected_frac_length_weighted": 0.314,
+    "median_uplift": 1.01
+   }
+  ],
+  "by_class": [
+   {
+    "highway": "primary",
+    "ways": 15,
+    "length_km": 48.0,
+    "detected_frac": 0.4,
+    "detected_frac_length_weighted": 0.25,
+    "median_uplift": 1.06
+   },
+   {
+    "highway": "secondary",
+    "ways": 14,
+    "length_km": 51.1,
+    "detected_frac": 0.214,
+    "detected_frac_length_weighted": 0.266,
+    "median_uplift": 0.98
+   },
+   {
+    "highway": "tertiary",
+    "ways": 153,
+    "length_km": 369.0,
+    "detected_frac": 0.209,
+    "detected_frac_length_weighted": 0.242,
+    "median_uplift": 1.05
+   },
+   {
+    "highway": "trunk",
+    "ways": 14,
+    "length_km": 68.2,
+    "detected_frac": 0.071,
+    "detected_frac_length_weighted": 0.051,
+    "median_uplift": 0.88
+   },
+   {
+    "highway": "trunk_link",
+    "ways": 2,
+    "length_km": 1.5,
+    "detected_frac": 0.0,
+    "detected_frac_length_weighted": 0.0,
+    "median_uplift": 0.9
+   }
+  ],
+  "by_width_source": [
+   {
+    "width_src": "class_default",
+    "ways": 156,
+    "length_km": 418.3,
+    "detected_frac": 0.218,
+    "detected_frac_length_weighted": 0.258,
+    "median_uplift": 1.05
+   },
+   {
+    "width_src": "lanes_tag",
+    "ways": 42,
+    "length_km": 119.5,
+    "detected_frac": 0.19,
+    "detected_frac_length_weighted": 0.09,
+    "median_uplift": 0.95
+   }
+  ],
+  "reliable_fraction_target": 0.8,
+  "smallest_reliable_width_bin": null,
+  "caveat": "Detection means a linear feature is present at the OSM position, not that the road is correctly segmentable. Assumed widths come from OSM tags / class defaults, not field measurement."
+ },
+ "width_detectability_tolerant": {
+  "method": "as 05 but each way (and each null copy) may shift +/-5 px before scoring",
+  "ways_tested": 198,
+  "overall_detected_frac": 0.54,
+  "nominal_false_positive_rate": 0.077,
+  "by_width_bin": [
+   {
+    "width_bin": "<4 m",
+    "ways": 1,
+    "detected_frac": 1.0,
+    "median_uplift": 1.11
+   },
+   {
+    "width_bin": "6-8 m",
+    "ways": 174,
+    "detected_frac": 0.552,
+    "median_uplift": 1.12
+   },
+   {
+    "width_bin": "8-10 m",
+    "ways": 17,
+    "detected_frac": 0.412,
+    "median_uplift": 1.14
+   },
+   {
+    "width_bin": "10-14 m",
+    "ways": 6,
+    "detected_frac": 0.5,
+    "median_uplift": 1.17
+   }
+  ],
+  "by_class": [
+   {
+    "highway": "primary",
+    "ways": 15,
+    "detected_frac": 0.533,
+    "median_uplift": 1.16
+   },
+   {
+    "highway": "secondary",
+    "ways": 14,
+    "detected_frac": 0.429,
+    "median_uplift": 1.12
+   },
+   {
+    "highway": "tertiary",
+    "ways": 153,
+    "detected_frac": 0.542,
+    "median_uplift": 1.12
+   },
+   {
+    "highway": "trunk",
+    "ways": 14,
+    "detected_frac": 0.714,
+    "median_uplift": 1.14
+   },
+   {
+    "highway": "trunk_link",
+    "ways": 2,
+    "detected_frac": 0.0,
+    "median_uplift": 1.02
+   }
+  ]
+ },
+ "osm_meta": {
+  "current": {
+   "COMPLETE": false,
+   "ways": 211,
+   "by_class": {
+    "tertiary": 162,
+    "trunk": 16,
+    "primary": 16,
+    "secondary": 14,
+    "trunk_link": 2,
+    "tertiary_link": 1
+   },
+   "chunks_cached": {
+    "major": 3,
+    "minor": 0
+   },
+   "chunks_total_per_group": 16,
+   "area_fraction_major": 0.188,
+   "area_fraction_minor": 0.0
+  },
+  "2018": {
+   "COMPLETE": false,
+   "ways": 0,
+   "note": "not fetched; Overpass history queries never succeeded"
+  }
+ },
+ "rasterize_summary": {
+  "pixel_ground_m": 9.30256542270055,
+  "snapshots": {
+   "current": {
+    "ways": 211,
+    "length_km": 536.0,
+    "oneway_ways": 38,
+    "coverage_px": {
+     "any": 93860,
+     "majority_ge_0.5": 46591,
+     "full_ge_0.95": 584
+    },
+    "road_area_share_px": 0.0016,
+    "frac_of_touched_px_that_are_majority_road": 0.496,
+    "by_class": {
+     "primary": {
+      "ways": 16,
+      "length_km": 47.8,
+      "width_m_median": 6.5,
+      "width_src": {
+       "width_tag": 0.0,
+       "lanes_tag": 0.625,
+       "class_default": 0.375
+      },
+      "len_frac_lt_0.5px": 0.169,
+      "len_frac_lt_1px": 0.563,
+      "len_frac_lt_1.5px": 1.0
+     },
+     "secondary": {
+      "ways": 14,
+      "length_km": 51.0,
+      "width_m_median": 8.0,
+      "width_src": {
+       "width_tag": 0.0,
+       "lanes_tag": 0.214,
+       "class_default": 0.786
+      },
+      "len_frac_lt_0.5px": 0.0,
+      "len_frac_lt_1px": 1.0,
+      "len_frac_lt_1.5px": 1.0
+     },
+     "tertiary": {
+      "ways": 162,
+      "length_km": 367.6,
+      "width_m_median": 6.5,
+      "width_src": {
+       "width_tag": 0.0,
+       "lanes_tag": 0.105,
+       "class_default": 0.895
+      },
+      "len_frac_lt_0.5px": 0.0,
+      "len_frac_lt_1px": 0.982,
+      "len_frac_lt_1.5px": 1.0
+     },
+     "tertiary_link": {
+      "ways": 1,
+      "length_km": 0.0,
+      "width_m_median": 5.0,
+      "width_src": {
+       "width_tag": 0.0,
+       "lanes_tag": 0.0,
+       "class_default": 1.0
+      },
+      "len_frac_lt_0.5px": 0.0,
+      "len_frac_lt_1px": 1.0,
+      "len_frac_lt_1.5px": 1.0
+     },
+     "trunk": {
+      "ways": 16,
+      "length_km": 68.2,
+      "width_m_median": 6.5,
+      "width_src": {
+       "width_tag": 0.0,
+       "lanes_tag": 1.0,
+       "class_default": 0.0
+      },
+      "len_frac_lt_0.5px": 0.0,
+      "len_frac_lt_1px": 1.0,
+      "len_frac_lt_1.5px": 1.0
+     },
+     "trunk_link": {
+      "ways": 2,
+      "length_km": 1.5,
+      "width_m_median": 6.0,
+      "width_src": {
+       "width_tag": 0.0,
+       "lanes_tag": 0.0,
+       "class_default": 1.0
+      },
+      "len_frac_lt_0.5px": 0.0,
+      "len_frac_lt_1px": 1.0,
+      "len_frac_lt_1.5px": 1.0
+     }
+    }
+   }
+  }
+ },
+ "imagery_meta": {
+  "2018": {
+   "layer": "s2cloudless-2018",
+   "z": 14,
+   "tiles": 437,
+   "missing": 0,
+   "size": [
+    5888,
+    4864
+   ],
+   "res_m": 9.554628535647032
+  },
+  "2024": {
+   "layer": "s2cloudless-2024",
+   "z": 14,
+   "tiles": 437,
+   "missing": 0,
+   "size": [
+    5888,
+    4864
+   ],
+   "res_m": 9.554628535647032
+  },
+  "probe_z15_2024": {
+   "layer": "s2cloudless-2024",
+   "z": 15,
+   "tiles": 64,
+   "missing": 0,
+   "size": [
+    2048,
+    2048
+   ],
+   "res_m": 4.777314267823516
+  },
+  "probe_z14_2024": {
+   "layer": "s2cloudless-2024",
+   "z": 14,
+   "tiles": 16,
+   "missing": 0,
+   "size": [
+    1024,
+    1024
+   ],
+   "res_m": 9.554628535647032
+  }
+ },
+ "gee_coverage": {
+  "project": "terravex-ee",
+  "collection": "COPERNICUS/S2_SR_HARMONIZED",
+  "season_months": [
+   1,
+   3
+  ],
+  "years": {
+   "2018": {
+    "images": 18,
+    "mgrs_tiles": [
+     "43PGQ"
+    ],
+    "cloudy_pct_median": 1.529998
+   },
+   "2019": {
+    "images": 37,
+    "mgrs_tiles": [
+     "43PGQ"
+    ],
+    "cloudy_pct_median": 0.052406
+   },
+   "2024": {
+    "images": 37,
+    "mgrs_tiles": [
+     "43PGQ"
+    ],
+    "cloudy_pct_median": 0.73097
+   }
+  }
+ },
+ "gee_composite_meta": {
+  "grid": {
+   "crs": "EPSG:32643",
+   "res_m": 10,
+   "width_px": 5136,
+   "height_px": 4254,
+   "tiles": [
+    4,
+    3
+   ],
+   "tile_px": 1500,
+   "origin_x": 725250,
+   "origin_y_top": 1480590
+  },
+  "method": {
+   "collection": "COPERNICUS/S2_SR_HARMONIZED",
+   "cloud_prob_collection": "COPERNICUS/S2_CLOUD_PROBABILITY",
+   "bands": [
+    "B2",
+    "B3",
+    "B4",
+    "B8"
+   ],
+   "season": {
+    "start_month": 1,
+    "end_month": 3
+   },
+   "cloud_prob_max": 40,
+   "scl_mask_classes": [
+    3,
+    8,
+    9,
+    10,
+    11
+   ],
+   "min_valid_obs": 3
+  },
+  "2019": {
+   "s2_images": 37,
+   "with_cloud_prob": 37,
+   "start": "2019-01-01",
+   "end_exclusive": "2019-04-01",
+   "tiles_total": 12,
+   "tiles_failed": 0,
+   "complete": true,
+   "mosaic": "s2raw_2019_JanMar.tif",
+   "shape": [
+    5,
+    4254,
+    5136
+   ],
+   "pixels_with_any_clear_obs": 0.9999906172237382,
+   "pixels_below_min_valid_obs": 4.2428456559851314e-05,
+   "n_obs_median": 17.0
+  },
+  "2024": {
+   "s2_images": 37,
+   "with_cloud_prob": 37,
+   "start": "2024-01-01",
+   "end_exclusive": "2024-04-01",
+   "tiles_total": 12,
+   "tiles_failed": 0,
+   "complete": true,
+   "mosaic": "s2raw_2024_JanMar.tif",
+   "shape": [
+    5,
+    4254,
+    5136
+   ],
+   "pixels_with_any_clear_obs": 0.9999848960187003,
+   "pixels_below_min_valid_obs": 4.805812231698368e-05,
+   "n_obs_median": 14.0
+  }
+ },
+ "gee_analysis": {
+  "pixel_m": 10.0,
+  "years": [
+   2019,
+   2024
+  ],
+  "valid_fraction_both_years": 0.9999157838618445,
+  "analysis_scale_factor": 1000.0,
+  "sharpness": {
+   "2019": {
+    "laplacian_variance_over_signal_variance": 7.594847679138184,
+    "energy_share_above_0.25cyc_px": 0.043661829084157944
+   },
+   "2024": {
+    "laplacian_variance_over_signal_variance": 7.594698905944824,
+    "energy_share_above_0.25cyc_px": 0.044275011867284775
+   },
+   "laplacian_ratio_later_over_earlier": 0.9999804112999174,
+   "note": "Laplacian variance is normalised by image variance so a pure contrast difference does not count as sharpness."
+  },
+  "radiometry": {
+   "median_shift_later_minus_earlier_per_band": {
+    "B2": -0.0013999976217746735,
+    "B3": -0.003299996256828308,
+    "B4": -0.006599992513656616,
+    "B8": -0.0020000040531158447
+   },
+   "iqr_ratio_later_over_earlier_per_band": {
+    "B2": 1.1338028111574445,
+    "B3": 1.0814247660799587,
+    "B4": 1.0946915254260958,
+    "B8": 1.0597539053043215
+   },
+   "naive_diff_visible_mean": {
+    "gt_0.03": 0.20640518588067105,
+    "gt_0.05": 0.07756698676376995
+   },
+   "after_offset_and_spread_matching": {
+    "gt_0.03": 0.2135301050446786,
+    "gt_0.05": 0.07096159676992923
+   },
+   "road_pixels_after_matching_gt_0.03": 0.12822178341301185,
+   "note": "Fractions mix real change with residual season/atmosphere differences and registration error: an UPPER BOUND on naive-differencing false alarms, not an error rate. Reflectance units (0-1)."
+  },
+  "epoch_registration": {
+   "luminance": {
+    "blocks_used": 20,
+    "dx_px_median": 0.004577651020042595,
+    "dy_px_median": -0.025828496863482542,
+    "dx_px_p5_p95": [
+     -0.03760790507731144,
+     0.0525290602093918
+    ],
+    "dy_px_p5_p95": [
+     -0.06359271497777286,
+     0.017739735865191633
+    ],
+    "median_response": 0.46754767003585584,
+    "abs_shift_m_p95": 0.7723711337735808
+   },
+   "nir": {
+    "blocks_used": 20,
+    "dx_px_median": 0.06317177100640947,
+    "dy_px_median": 0.01139292389538582,
+    "dx_px_p5_p95": [
+     -0.04876534967162342,
+     0.1977296418354939
+    ],
+    "dy_px_p5_p95": [
+     -0.06095659168261136,
+     0.06160699438736121
+    ],
+    "median_response": 0.3200552792986855,
+    "abs_shift_m_p95": 2.003476303307275
+   }
+  },
+  "osm_offset": {
+   "2019_luminance": {
+    "blocks_total": 9,
+    "blocks_confident_peak_z_ge_5": 0,
+    "peak_z_range": [
+     1.546061635017395,
+     2.25411057472229
+    ],
+    "dx_range_px": [
+     -6.0,
+     3.0
+    ],
+    "dy_range_px": [
+     -3.0,
+     4.5
+    ],
+    "median_gain_vs_zero": 1.217434287071228
+   },
+   "2024_luminance": {
+    "blocks_total": 9,
+    "blocks_confident_peak_z_ge_5": 0,
+    "peak_z_range": [
+     1.4999154806137085,
+     3.9075469970703125
+    ],
+    "dx_range_px": [
+     -4.5,
+     3.0
+    ],
+    "dy_range_px": [
+     -5.0,
+     5.5
+    ],
+    "median_gain_vs_zero": 1.2024375200271606
+   },
+   "2024_nir": {
+    "blocks_total": 9,
+    "blocks_confident_peak_z_ge_5": 0,
+    "peak_z_range": [
+     1.8473790884017944,
+     3.803924798965454
+    ],
+    "dx_range_px": [
+     -3.5,
+     0.5
+    ],
+    "dy_range_px": [
+     -3.0,
+     4.5
+    ],
+    "median_gain_vs_zero": 1.0292165279388428
+   }
+  },
+  "detectability": {
+   "2024_luminance/strict": {
+    "ways_tested": 196,
+    "overall_detected_frac": 0.194,
+    "nominal_false_positive_rate": 0.077,
+    "by_width_bin": [
+     {
+      "width_bin": "<4 m",
+      "ways": 1,
+      "length_km": 8.1,
+      "detected_frac": 0.0,
+      "detected_frac_length_weighted": 0.0,
+      "median_uplift": 0.87
+     },
+     {
+      "width_bin": "6-8 m",
+      "ways": 172,
+      "length_km": 460.0,
+      "detected_frac": 0.18,
+      "detected_frac_length_weighted": 0.172,
+      "median_uplift": 0.98
+     },
+     {
+      "width_bin": "8-10 m",
+      "ways": 17,
+      "length_km": 47.5,
+      "detected_frac": 0.235,
+      "detected_frac_length_weighted": 0.215,
+      "median_uplift": 0.99
+     },
+     {
+      "width_bin": "10-14 m",
+      "ways": 6,
+      "length_km": 20.9,
+      "detected_frac": 0.5,
+      "detected_frac_length_weighted": 0.687,
+      "median_uplift": 1.18
+     }
+    ],
+    "by_class": [
+     {
+      "highway": "primary",
+      "ways": 15,
+      "length_km": 47.8,
+      "detected_frac": 0.4,
+      "detected_frac_length_weighted": 0.31,
+      "median_uplift": 1.01
+     },
+     {
+      "highway": "secondary",
+      "ways": 14,
+      "length_km": 51.0,
+      "detected_frac": 0.143,
+      "detected_frac_length_weighted": 0.154,
+      "median_uplift": 0.93
+     },
+     {
+      "highway": "tertiary",
+      "ways": 153,
+      "length_km": 368.1,
+      "detected_frac": 0.19,
+      "detected_frac_length_weighted": 0.211,
+      "median_uplift": 0.99
+     },
+     {
+      "highway": "trunk",
+      "ways": 12,
+      "length_km": 68.0,
+      "detected_frac": 0.083,
+      "detected_frac_length_weighted": 0.051,
+      "median_uplift": 0.82
+     },
+     {
+      "highway": "trunk_link",
+      "ways": 2,
+      "length_km": 1.5,
+      "detected_frac": 0.0,
+      "detected_frac_length_weighted": 0.0,
+      "median_uplift": 0.78
+     }
+    ],
+    "smallest_reliable_width_bin": null
+   },
+   "2024_luminance/tolerant_pm5px": {
+    "ways_tested": 196,
+    "overall_detected_frac": 0.469,
+    "nominal_false_positive_rate": 0.077,
+    "by_width_bin": [
+     {
+      "width_bin": "<4 m",
+      "ways": 1,
+      "length_km": 8.1,
+      "detected_frac": 0.0,
+      "detected_frac_length_weighted": 0.0,
+      "median_uplift": 1.11
+     },
+     {
+      "width_bin": "6-8 m",
+      "ways": 172,
+      "length_km": 460.0,
+      "detected_frac": 0.483,
+      "detected_frac_length_weighted": 0.679,
+      "median_uplift": 1.1
+     },
+     {
+      "width_bin": "8-10 m",
+      "ways": 17,
+      "length_km": 47.5,
+      "detected_frac": 0.412,
+      "detected_frac_length_weighted": 0.828,
+      "median_uplift": 1.09
+     },
+     {
+      "width_bin": "10-14 m",
+      "ways": 6,
+      "length_km": 20.9,
+      "detected_frac": 0.333,
+      "detected_frac_length_weighted": 0.681,
+      "median_uplift": 1.16
+     }
+    ],
+    "by_class": [
+     {
+      "highway": "primary",
+      "ways": 15,
+      "length_km": 47.8,
+      "detected_frac": 0.333,
+      "detected_frac_length_weighted": 0.519,
+      "median_uplift": 1.15
+     },
+     {
+      "highway": "secondary",
+      "ways": 14,
+      "length_km": 51.0,
+      "detected_frac": 0.5,
+      "detected_frac_length_weighted": 0.864,
+      "median_uplift": 1.1
+     },
+     {
+      "highway": "tertiary",
+      "ways": 153,
+      "length_km": 368.1,
+      "detected_frac": 0.471,
+      "detected_frac_length_weighted": 0.635,
+      "median_uplift": 1.1
+     },
+     {
+      "highway": "trunk",
+      "ways": 12,
+      "length_km": 68.0,
+      "detected_frac": 0.667,
+      "detected_frac_length_weighted": 0.931,
+      "median_uplift": 1.1
+     },
+     {
+      "highway": "trunk_link",
+      "ways": 2,
+      "length_km": 1.5,
+      "detected_frac": 0.0,
+      "detected_frac_length_weighted": 0.0,
+      "median_uplift": 1.06
+     }
+    ],
+    "smallest_reliable_width_bin": null
+   },
+   "2019_luminance/strict": {
+    "ways_tested": 196,
+    "overall_detected_frac": 0.112,
+    "nominal_false_positive_rate": 0.077,
+    "by_width_bin": [
+     {
+      "width_bin": "<4 m",
+      "ways": 1,
+      "length_km": 8.1,
+      "detected_frac": 0.0,
+      "detected_frac_length_weighted": 0.0,
+      "median_uplift": 0.86
+     },
+     {
+      "width_bin": "6-8 m",
+      "ways": 172,
+      "length_km": 460.0,
+      "detected_frac": 0.116,
+      "detected_frac_length_weighted": 0.071,
+      "median_uplift": 0.96
+     },
+     {
+      "width_bin": "8-10 m",
+      "ways": 17,
+      "length_km": 47.5,
+      "detected_frac": 0.0,
+      "detected_frac_length_weighted": 0.0,
+      "median_uplift": 0.94
+     },
+     {
+      "width_bin": "10-14 m",
+      "ways": 6,
+      "length_km": 20.9,
+      "detected_frac": 0.333,
+      "detected_frac_length_weighted": 0.681,
+      "median_uplift": 1.0
+     }
+    ],
+    "by_class": [
+     {
+      "highway": "primary",
+      "ways": 15,
+      "length_km": 47.8,
+      "detected_frac": 0.333,
+      "detected_frac_length_weighted": 0.319,
+      "median_uplift": 0.98
+     },
+     {
+      "highway": "secondary",
+      "ways": 14,
+      "length_km": 51.0,
+      "detected_frac": 0.0,
+      "detected_frac_length_weighted": 0.0,
+      "median_uplift": 0.91
+     },
+     {
+      "highway": "tertiary",
+      "ways": 153,
+      "length_km": 368.1,
+      "detected_frac": 0.111,
+      "detected_frac_length_weighted": 0.086,
+      "median_uplift": 0.97
+     },
+     {
+      "highway": "trunk",
+      "ways": 12,
+      "length_km": 68.0,
+      "detected_frac": 0.0,
+      "detected_frac_length_weighted": 0.0,
+      "median_uplift": 0.73
+     },
+     {
+      "highway": "trunk_link",
+      "ways": 2,
+      "length_km": 1.5,
+      "detected_frac": 0.0,
+      "detected_frac_length_weighted": 0.0,
+      "median_uplift": 0.94
+     }
+    ],
+    "smallest_reliable_width_bin": null
+   },
+   "2019_luminance/tolerant_pm5px": {
+    "ways_tested": 196,
+    "overall_detected_frac": 0.347,
+    "nominal_false_positive_rate": 0.077,
+    "by_width_bin": [
+     {
+      "width_bin": "<4 m",
+      "ways": 1,
+      "length_km": 8.1,
+      "detected_frac": 0.0,
+      "detected_frac_length_weighted": 0.0,
+      "median_uplift": 1.05
+     },
+     {
+      "width_bin": "6-8 m",
+      "ways": 172,
+      "length_km": 460.0,
+      "detected_frac": 0.349,
+      "detected_frac_length_weighted": 0.54,
+      "median_uplift": 1.06
+     },
+     {
+      "width_bin": "8-10 m",
+      "ways": 17,
+      "length_km": 47.5,
+      "detected_frac": 0.235,
+      "detected_frac_length_weighted": 0.557,
+      "median_uplift": 1.09
+     },
+     {
+      "width_bin": "10-14 m",
+      "ways": 6,
+      "length_km": 20.9,
+      "detected_frac": 0.667,
+      "detected_frac_length_weighted": 0.946,
+      "median_uplift": 1.14
+     }
+    ],
+    "by_class": [
+     {
+      "highway": "primary",
+      "ways": 15,
+      "length_km": 47.8,
+      "detected_frac": 0.533,
+      "detected_frac_length_weighted": 0.693,
+      "median_uplift": 1.1
+     },
+     {
+      "highway": "secondary",
+      "ways": 14,
+      "length_km": 51.0,
+      "detected_frac": 0.286,
+      "detected_frac_length_weighted": 0.598,
+      "median_uplift": 1.09
+     },
+     {
+      "highway": "tertiary",
+      "ways": 153,
+      "length_km": 368.1,
+      "detected_frac": 0.346,
+      "detected_frac_length_weighted": 0.507,
+      "median_uplift": 1.06
+     },
+     {
+      "highway": "trunk",
+      "ways": 12,
+      "length_km": 68.0,
+      "detected_frac": 0.167,
+      "detected_frac_length_weighted": 0.642,
+      "median_uplift": 1.01
+     },
+     {
+      "highway": "trunk_link",
+      "ways": 2,
+      "length_km": 1.5,
+      "detected_frac": 0.5,
+      "detected_frac_length_weighted": 0.497,
+      "median_uplift": 1.21
+     }
+    ],
+    "smallest_reliable_width_bin": "10-14 m"
+   },
+   "2024_nir/strict": {
+    "ways_tested": 196,
+    "overall_detected_frac": 0.25,
+    "nominal_false_positive_rate": 0.077,
+    "by_width_bin": [
+     {
+      "width_bin": "<4 m",
+      "ways": 1,
+      "length_km": 8.1,
+      "detected_frac": 1.0,
+      "detected_frac_length_weighted": 1.0,
+      "median_uplift": 1.46
+     },
+     {
+      "width_bin": "6-8 m",
+      "ways": 172,
+      "length_km": 460.0,
+      "detected_frac": 0.215,
+      "detected_frac_length_weighted": 0.294,
+      "median_uplift": 1.01
+     },
+     {
+      "width_bin": "8-10 m",
+      "ways": 17,
+      "length_km": 47.5,
+      "detected_frac": 0.412,
+      "detected_frac_length_weighted": 0.694,
+      "median_uplift": 1.12
+     },
+     {
+      "width_bin": "10-14 m",
+      "ways": 6,
+      "length_km": 20.9,
+      "detected_frac": 0.667,
+      "detected_frac_length_weighted": 0.948,
+      "median_uplift": 1.44
+     }
+    ],
+    "by_class": [
+     {
+      "highway": "primary",
+      "ways": 15,
+      "length_km": 47.8,
+      "detected_frac": 0.667,
+      "detected_frac_length_weighted": 0.964,
+      "median_uplift": 1.44
+     },
+     {
+      "highway": "secondary",
+      "ways": 14,
+      "length_km": 51.0,
+      "detected_frac": 0.357,
+      "detected_frac_length_weighted": 0.612,
+      "median_uplift": 1.03
+     },
+     {
+      "highway": "tertiary",
+      "ways": 153,
+      "length_km": 368.1,
+      "detected_frac": 0.183,
+      "detected_frac_length_weighted": 0.229,
+      "median_uplift": 0.99
+     },
+     {
+      "highway": "trunk",
+      "ways": 12,
+      "length_km": 68.0,
+      "detected_frac": 0.417,
+      "detected_frac_length_weighted": 0.499,
+      "median_uplift": 1.53
+     },
+     {
+      "highway": "trunk_link",
+      "ways": 2,
+      "length_km": 1.5,
+      "detected_frac": 0.5,
+      "detected_frac_length_weighted": 0.497,
+      "median_uplift": 1.01
+     }
+    ],
+    "smallest_reliable_width_bin": "10-14 m"
+   },
+   "2024_nir/tolerant_pm5px": {
+    "ways_tested": 196,
+    "overall_detected_frac": 0.291,
+    "nominal_false_positive_rate": 0.077,
+    "by_width_bin": [
+     {
+      "width_bin": "<4 m",
+      "ways": 1,
+      "length_km": 8.1,
+      "detected_frac": 1.0,
+      "detected_frac_length_weighted": 1.0,
+      "median_uplift": 1.4
+     },
+     {
+      "width_bin": "6-8 m",
+      "ways": 172,
+      "length_km": 460.0,
+      "detected_frac": 0.256,
+      "detected_frac_length_weighted": 0.429,
+      "median_uplift": 1.06
+     },
+     {
+      "width_bin": "8-10 m",
+      "ways": 17,
+      "length_km": 47.5,
+      "detected_frac": 0.529,
+      "detected_frac_length_weighted": 0.78,
+      "median_uplift": 1.15
+     },
+     {
+      "width_bin": "10-14 m",
+      "ways": 6,
+      "length_km": 20.9,
+      "detected_frac": 0.5,
+      "detected_frac_length_weighted": 0.943,
+      "median_uplift": 1.26
+     }
+    ],
+    "by_class": [
+     {
+      "highway": "primary",
+      "ways": 15,
+      "length_km": 47.8,
+      "detected_frac": 0.467,
+      "detected_frac_length_weighted": 0.855,
+      "median_uplift": 1.25
+     },
+     {
+      "highway": "secondary",
+      "ways": 14,
+      "length_km": 51.0,
+      "detected_frac": 0.357,
+      "detected_frac_length_weighted": 0.62,
+      "median_uplift": 1.03
+     },
+     {
+      "highway": "tertiary",
+      "ways": 153,
+      "length_km": 368.1,
+      "detected_frac": 0.242,
+      "detected_frac_length_weighted": 0.343,
+      "median_uplift": 1.05
+     },
+     {
+      "highway": "trunk",
+      "ways": 12,
+      "length_km": 68.0,
+      "detected_frac": 0.583,
+      "detected_frac_length_weighted": 0.921,
+      "median_uplift": 1.53
+     },
+     {
+      "highway": "trunk_link",
+      "ways": 2,
+      "length_km": 1.5,
+      "detected_frac": 0.5,
+      "detected_frac_length_weighted": 0.497,
+      "median_uplift": 1.68
+     }
+    ],
+    "smallest_reliable_width_bin": "10-14 m"
+   }
+  }
+ },
+ "label_report": {
+  "grid_px": [
+   5136,
+   4254
+  ],
+  "pixel_m": 10.0,
+  "road_px": 357698,
+  "road_px_share": 0.016371708796705173,
+  "ignore_px": 94445,
+  "ignore_px_share": 0.004322713678311928,
+  "coverage_px": {
+   "any": 451040,
+   "ge_0.25": 357698,
+   "ge_0.5": 234799,
+   "ge_0.95": 5095
+  },
+  "tunnel_ways": 64,
+  "positive_coverage_threshold": 0.25,
+  "width_assumption_m": {
+   "tertiary": 6.5,
+   "primary": 10.0,
+   "secondary": 8.0,
+   "trunk": 6.5,
+   "motorway": 9.75
+  },
+  "narrow_roads_by_class": {
+   "motorway": {
+    "ways": 104,
+    "length_km": 61.4,
+    "len_frac_width_lt_1px": 1.0,
+    "len_frac_width_lt_1.5px": 1.0
+   },
+   "primary": {
+    "ways": 873,
+    "length_km": 566.4,
+    "len_frac_width_lt_1px": 0.505,
+    "len_frac_width_lt_1.5px": 1.0
+   },
+   "secondary": {
+    "ways": 1074,
+    "length_km": 572.2,
+    "len_frac_width_lt_1px": 0.997,
+    "len_frac_width_lt_1.5px": 1.0
+   },
+   "tertiary": {
+    "ways": 3039,
+    "length_km": 2623.3,
+    "len_frac_width_lt_1px": 0.999,
+    "len_frac_width_lt_1.5px": 1.0
+   },
+   "trunk": {
+    "ways": 587,
+    "length_km": 343.2,
+    "len_frac_width_lt_1px": 0.991,
+    "len_frac_width_lt_1.5px": 0.996
+   }
+  },
+  "note_narrow": "Widths are assumptions (lanes tag x 3.25 m, else class default). A road narrower than ~1.5 px is unlikely to be separable from its surroundings.",
+  "alignment": {
+   "blocks_total": 29,
+   "blocks_confident_peak_z_ge_5": 0,
+   "peak_z_range": [
+    1.3394618034362793,
+    4.566490173339844
+   ],
+   "dx_range_px": [
+    -5.0,
+    6.0
+   ],
+   "dy_range_px": [
+    -6.0,
+    5.0
+   ],
+   "median_gain_vs_zero": 1.1434351205825806,
+   "verdict": "INCONCLUSIVE: no consistent offset; treat label position as uncertain by several px"
+  },
+  "alignment_review_crops": 8
+ },
+ "split_report": {
+  "seed": 20260401,
+  "tile_px": 256,
+  "block_tiles": 4,
+  "blocks": {
+   "total": 20,
+   "train": 14,
+   "val": 3,
+   "test": 3
+  },
+  "dropped_train_tiles_touching_eval": 55,
+  "dropped_val_tiles_touching_test": 8,
+  "dropped_low_valid": 0,
+  "edge_discarded_px": [
+   16,
+   158
+  ],
+  "splits": {
+   "train": {
+    "tiles": 169,
+    "tiles_with_road": 166,
+    "road_px": 171194,
+    "road_share_of_labelled_px": 0.015520433702533754,
+    "ignore_px": 45351
+   },
+   "val": {
+    "tiles": 40,
+    "tiles_with_road": 40,
+    "road_px": 60071,
+    "road_share_of_labelled_px": 0.023060938292382645,
+    "ignore_px": 16559
+   },
+   "test": {
+    "tiles": 48,
+    "tiles_with_road": 48,
+    "road_px": 48284,
+    "road_share_of_labelled_px": 0.015410418405434691,
+    "ignore_px": 12523
+   }
+  },
+  "crs": "EPSG:32643",
+  "origin_ul": [
+   725250.0,
+   1480590.0
+  ],
+  "WARNINGS": [
+   "val has 40 tiles and test 48: any metric from them will be noisy",
+   "metrics on these splits compare predictions with OSM WEAK labels, not independent ground truth",
+   "road pixels are a very small share of all pixels (severe class imbalance)"
+  ]
+ },
+ "osm_pbf_meta": {
+  "source": "southern-zone-261130.osm.pbf",
+  "header": {
+   "generator": "osmium/1.16.0",
+   "snapshot_timestamp": "2026-11-30T21:26:17Z",
+   "bbox": "(70.0048720/5.9439210 95.5590600/19.9226810)"
+  },
+  "classes": [
+   "motorway",
+   "trunk",
+   "primary",
+   "secondary",
+   "tertiary"
+  ],
+  "links_excluded": true,
+  "minor_roads_excluded": true,
+  "aoi_bbox": [
+   77.08,
+   13.0,
+   77.55,
+   13.38
+  ],
+  "padding_deg": 0.03,
+  "ways": 5677,
+  "length_km": 4166.4,
+  "by_class": {
+   "motorway": {
+    "ways": 104,
+    "length_km": 61.4,
+    "width_src": {
+     "width_tag": 0.0,
+     "lanes_tag": 1.0,
+     "class_default": 0.0
+    }
+   },
+   "primary": {
+    "ways": 873,
+    "length_km": 566.4,
+    "width_src": {
+     "width_tag": 0.003,
+     "lanes_tag": 0.448,
+     "class_default": 0.549
+    }
+   },
+   "secondary": {
+    "ways": 1074,
+    "length_km": 572.2,
+    "width_src": {
+     "width_tag": 0.017,
+     "lanes_tag": 0.32,
+     "class_default": 0.663
+    }
+   },
+   "tertiary": {
+    "ways": 3039,
+    "length_km": 2623.3,
+    "width_src": {
+     "width_tag": 0.002,
+     "lanes_tag": 0.123,
+     "class_default": 0.875
+    }
+   },
+   "trunk": {
+    "ways": 587,
+    "length_km": 343.2,
+    "width_src": {
+     "width_tag": 0.002,
+     "lanes_tag": 0.981,
+     "class_default": 0.017
+    }
+   }
+  },
+  "oneway_ways": 2693,
+  "bridge_or_tunnel_ways": 489,
+  "limits": [
+   "single current snapshot (no history): roads built or mapped after the imagery date are included",
+   "widths are tag/lane/class-default assumptions, not measurements",
+   "OSM-to-image alignment unknown (see FEASIBILITY.md); labels are weak"
+  ]
+ }
+}

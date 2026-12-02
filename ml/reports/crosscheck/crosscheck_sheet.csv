@@ -1,0 +1,20 @@
+id,type,parts,area_m2,length_km,score_uncalibrated,osm_major_overlap,image,verdict,notes,claude_verdict,claude_notes
+CAND-0023,new_road,1,15200,0.38,0.655,1.0,CAND-0023.png,,,already_there,Track visible along the outline in 2019 true colour; model missed it in 2019
+CAND-0029,new_road,1,143400,2.76,0.9,0.898,CAND-0029.png,,,already_there,Town street visible in 2019; model weak in dense built-up area
+CAND-0041,new_road,1,9400,0.28,0.596,1.0,CAND-0041.png,,,unsure,Small feature in fields; looks similar in both years
+CAND-0045,new_road,1,27000,0.68,0.834,0.004,CAND-0045.png,,,already_there,Clear grey road along the outline in 2019
+CAND-0048,new_road,1,47700,1.13,0.864,0.036,CAND-0048.png,,,unsure,Road continues in from the north in both years; the section itself is hard to see at 10 m
+CAND-0052,new_road,1,241700,5.08,0.916,1.0,CAND-0052.png,,,already_there,Linear road feature visible in 2019 along the whole outline (5 km)
+CAND-0053,new_road,1,5000,0.2,0.602,1.0,CAND-0053.png,,,unsure,Faint track in both years; lake appears in 2024 (season/water difference)
+CAND-0057,new_road,1,61900,1.45,0.848,0.994,CAND-0057.png,,,unsure,"Dense built-up area; street probably existed, hard to judge at 10 m"
+CAND-0076,new_road,1,5700,0.31,0.504,1.0,CAND-0076.png,,,real_likely,No grey road band in 2019; clear wide grey road in 2024 along the outline
+CAND-0079,new_road,1,162000,3.23,0.869,1.0,CAND-0079.png,,,unsure,"Faint line along the outline in both years; probably a track, hard to judge"
+CAND-0082,new_road,1,59900,1.57,0.855,1.0,CAND-0082.png,,,unsure,"Faint line in 2019, clearer darker band in 2024: possible upgrade or paving, not clearly new"
+CAND-0084,new_road,1,118300,2.71,0.859,0.921,CAND-0084.png,,,unsure,Faint track in both years; quarry changes nearby
+CAND-0087,new_road,1,300100,5.78,0.909,0.98,CAND-0087.png,,,already_there,"Long straight linear feature visible in 2019 (could be road, canal or similar)"
+CAND-0088,new_road,1,13300,0.42,0.627,0.805,CAND-0088.png,,,already_there,Linear strip visible in 2019 along the outline (vegetated track or canal bund)
+CAND-0110,new_road,1,11000,0.35,0.706,1.0,CAND-0110.png,,,real_likely,2019 shows no grey line there; 2024 shows a light linear feature plus new buildings and a new track nearby
+CAND-0132,new_road,1,9000,0.24,0.685,1.0,CAND-0132.png,,,already_there,Diagonal road clearly visible in both years; model missed a gap in 2019
+CAND-0138,new_road,3,48000,0.39,0.678,0.731,CAND-0138.png,,,already_there,Branch track visible in 2019 near the junction
+CAND-0199,modified_widening,2,6600,0.15,0.57,0.424,CAND-0199.png,,,already_there,Same junction in both years; the 2019 map has a gap
+CAND-0233,new_road,1,44800,1.13,0.751,0.837,CAND-0233.png,,,already_there,Linear strip visible along the outline in 2019

@@ -1,0 +1,130 @@
+{
+  "shift_probe": {
+    "all_classes/train/ridge_luminance": {
+      "n_label_px": 171194,
+      "best_dx_dy": [
+        3,
+        -2
+      ],
+      "lift_best": 1.144,
+      "lift_zero": 1.022,
+      "peak_z": 2.6
+    },
+    "all_classes/train/ridge_NIR": {
+      "n_label_px": 171194,
+      "best_dx_dy": [
+        0,
+        0
+      ],
+      "lift_best": 1.204,
+      "lift_zero": 1.204,
+      "peak_z": 4.3
+    },
+    "all_classes/val/ridge_luminance": {
+      "n_label_px": 60071,
+      "best_dx_dy": [
+        -1,
+        -8
+      ],
+      "lift_best": 1.097,
+      "lift_zero": 0.994,
+      "peak_z": 1.9
+    },
+    "all_classes/val/ridge_NIR": {
+      "n_label_px": 60071,
+      "best_dx_dy": [
+        0,
+        0
+      ],
+      "lift_best": 1.167,
+      "lift_zero": 1.167,
+      "peak_z": 5.0
+    },
+    "all_classes/test/ridge_luminance": {
+      "n_label_px": 48284,
+      "best_dx_dy": [
+        -2,
+        3
+      ],
+      "lift_best": 1.157,
+      "lift_zero": 1.005,
+      "peak_z": 2.7
+    },
+    "all_classes/test/ridge_NIR": {
+      "n_label_px": 48284,
+      "best_dx_dy": [
+        0,
+        0
+      ],
+      "lift_best": 1.294,
+      "lift_zero": 1.294,
+      "peak_z": 3.6
+    },
+    "motorway_trunk_primary/train/ridge_luminance": {
+      "n_label_px": 47183,
+      "best_dx_dy": [
+        -4,
+        4
+      ],
+      "lift_best": 1.159,
+      "lift_zero": 0.96,
+      "peak_z": 2.2
+    },
+    "motorway_trunk_primary/train/ridge_NIR": {
+      "n_label_px": 47183,
+      "best_dx_dy": [
+        0,
+        0
+      ],
+      "lift_best": 1.591,
+      "lift_zero": 1.591,
+      "peak_z": 7.9
+    },
+    "motorway_trunk_primary/val/ridge_luminance": {
+      "n_label_px": 11468,
+      "best_dx_dy": [
+        -1,
+        -8
+      ],
+      "lift_best": 1.194,
+      "lift_zero": 0.993,
+      "peak_z": 2.3
+    },
+    "motorway_trunk_primary/val/ridge_NIR": {
+      "n_label_px": 11468,
+      "best_dx_dy": [
+        0,
+        0
+      ],
+      "lift_best": 1.456,
+      "lift_zero": 1.456,
+      "peak_z": 7.8
+    },
+    "motorway_trunk_primary/test/ridge_luminance": {
+      "n_label_px": 11992,
+      "best_dx_dy": [
+        -2,
+        5
+      ],
+      "lift_best": 1.19,
+      "lift_zero": 0.862,
+      "peak_z": 2.2
+    },
+    "motorway_trunk_primary/test/ridge_NIR": {
+      "n_label_px": 11992,
+      "best_dx_dy": [
+        0,
+        0
+      ],
+      "lift_best": 1.88,
+      "lift_zero": 1.88,
+      "peak_z": 4.6
+    }
+  },
+  "D2_recheck": {
+    "tiles": 40,
+    "min": 1.0,
+    "median": 1.0,
+    "tiles_with_iou_below_0.99": 0
+  }
+}

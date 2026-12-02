@@ -1,0 +1,119 @@
+{
+  "counts": {
+    "new_road": 197,
+    "missing_road": 58,
+    "modified_widening": 41,
+    "modified_narrowing": 16
+  },
+  "km_approx": {
+    "new_road": 128.9,
+    "missing_road": 20.7,
+    "modified_widening": 5.2,
+    "modified_narrowing": 1.9
+  },
+  "frontend_v1_lines": 296,
+  "evaluation": {
+    "road_segmentation": {
+      "status": "not_measured"
+    },
+    "change_detection": {
+      "status": "not_measured"
+    },
+    "surface_indicators": {
+      "status": "not_measured"
+    }
+  },
+  "limits": [
+    "Candidates from a heuristic comparison of two model predictions; no accuracy has been measured.",
+    "The model was trained on 2024 imagery against OSM weak labels (assumed widths, unverified positions, 2026 snapshot) and is applied unchanged to 2019.",
+    "Road widening or narrowing smaller than about tol_px pixels (20 m) cannot be detected at 10 m resolution.",
+    "Scores are uncalibrated model-probability differences, not the probability that a change is real.",
+    "Centerlines are the longest path through a skeleton; branches are dropped.",
+    "Season, shadow, registration and resolution effects are only partly controlled (tolerance, hysteresis, minimum size); every feature needs manual review.",
+    "suspect_flags are untuned heuristics (water-level change, cloud/haze/shadow, field/crop edge, non-linear shape, OSM-2026 contradiction). A flag means 'check this first'; no flag does NOT mean confirmed.",
+    "The road model is applied to 2019 although it was trained on 2024; the 2024 map contains more predicted road than the 2019 map, so 'new road' candidates are probably inflated by that year bias.",
+    "Only motorway/trunk/primary roads were learned (variant B); secondary and tertiary roads were ignored in training, so their changes are not reliably found."
+  ],
+  "params": {
+    "thr": 0.32763671875,
+    "thr_old": null,
+    "p_absent": 0.2,
+    "tol_px": 2,
+    "min_px": 12,
+    "min_valid_fraction": 0.5,
+    "weak_score": 0.3,
+    "along_ratio": 0.5
+  },
+  "sensitivity_year_share_matched": {
+    "threshold_2019_used": 0.024,
+    "threshold_2024_used": 0.328,
+    "predicted_share_2019_after": 0.00644,
+    "counts": {
+      "new_road": 166,
+      "missing_road": 183,
+      "modified_widening": 37,
+      "modified_narrowing": 55
+    }
+  },
+  "model_variant": "B_mtp_dilate1",
+  "threshold": 0.32763671875,
+  "threshold_source": "validation-chosen threshold from threshold_v2.json (variant B_mtp_dilate1)",
+  "predicted_road_share": {
+    "2019": 0.0042,
+    "2024": 0.00661
+  },
+  "year_bias_2024_over_2019": 1.57,
+  "suspect_flag_counts": {
+    "new_road": {
+      "road_like_signal_in_both_years": 164,
+      "possible_water_level_change": 6,
+      "possible_cloud_haze_or_shadow": 0,
+      "possible_field_or_crop_edge": 13,
+      "not_linear": 94,
+      "osm_2026_shows_road_here": 0
+    },
+    "missing_road": {
+      "road_like_signal_in_both_years": 51,
+      "possible_water_level_change": 0,
+      "possible_cloud_haze_or_shadow": 0,
+      "possible_field_or_crop_edge": 3,
+      "not_linear": 28,
+      "osm_2026_shows_road_here": 37
+    },
+    "modified_widening": {
+      "road_like_signal_in_both_years": 34,
+      "possible_water_level_change": 0,
+      "possible_cloud_haze_or_shadow": 0,
+      "possible_field_or_crop_edge": 1,
+      "not_linear": 30,
+      "osm_2026_shows_road_here": 0
+    },
+    "modified_narrowing": {
+      "road_like_signal_in_both_years": 15,
+      "possible_water_level_change": 0,
+      "possible_cloud_haze_or_shadow": 0,
+      "possible_field_or_crop_edge": 1,
+      "not_linear": 12,
+      "osm_2026_shows_road_here": 12
+    }
+  },
+  "candidates_with_any_suspect_flag": {
+    "new_road": 179,
+    "missing_road": 58,
+    "modified_widening": 40,
+    "modified_narrowing": 16
+  },
+  "candidates_total": {
+    "new_road": 197,
+    "missing_road": 58,
+    "modified_widening": 41,
+    "modified_narrowing": 16
+  },
+  "candidates_without_suspect_flags": {
+    "new_road": 18,
+    "missing_road": 0,
+    "modified_widening": 1,
+    "modified_narrowing": 0
+  },
+  "note": "Flags are heuristics (see change.py). Unflagged candidates are NOT confirmed. Nothing here is accuracy."
+}

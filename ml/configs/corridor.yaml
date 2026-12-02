@@ -1,0 +1,67 @@
+# Feasibility-test configuration for the Bengaluru–Tumkur corridor.
+# Everything marked ASSUMPTION is a modelling choice, not a measurement.
+
+aoi:
+  name: bengaluru-tumkur-corridor
+  # lon_min, lat_min, lon_max, lat_max (EPSG:4326). ~51 km x 42 km around NH-48.
+  bbox: [77.08, 13.00, 77.55, 13.38]
+
+imagery:
+  provider: EOX Sentinel-2 cloudless (WMTS, no account)
+  url: "https://tiles.maps.eox.at/wmts/1.0.0/{layer}_3857/default/g/{z}/{y}/{x}.jpg"
+  layers: { 2018: s2cloudless-2018, 2024: s2cloudless-2024 }
+  zoom: 14                 # ~9.3 m/px at 13N, i.e. Sentinel-2's native 10 m
+  resolution_probe_zoom: 15  # fetched only to test whether z15 adds real detail
+  concurrency: 6
+
+osm:
+  endpoints:                # public servers; availability varies, tried in order
+    - "https://z.overpass-api.de/api/interpreter"
+    - "https://maps.mail.ru/osm/tools/overpass/api/interpreter"
+  grid: 4                  # AOI is queried as grid x grid chunks
+  snapshots: { current: null, 2018: "2018-07-01T00:00:00Z" }   # current first; 2018 is best-effort
+  # Two query groups: major roads are cheap and carry the alignment test; minor roads
+  # are heavy (dense suburban service/residential ways) and are fetched second.
+  class_groups:
+    major: [motorway, trunk, primary, secondary, tertiary, motorway_link, trunk_link, primary_link, secondary_link, tertiary_link]
+    minor: [unclassified, residential, service, track, living_street]
+
+# ASSUMPTION: full carriageway width in metres by OSM class, used only when a way has
+# no usable `width=` tag and no `lanes=` tag. Typical Indian road-design values, not
+# measured here. Dual carriageways mapped as two oneway ways get this width EACH.
+width_defaults_m:
+  motorway: 12
+  trunk: 11
+  primary: 10
+  secondary: 8
+  tertiary: 6.5
+  unclassified: 5.5
+  residential: 5
+  service: 3.5
+  track: 3
+  living_street: 4
+  motorway_link: 6
+  trunk_link: 6
+  primary_link: 6
+  secondary_link: 5.5
+  tertiary_link: 5
+lane_width_m: 3.25         # ASSUMPTION: used when `lanes=` is tagged
+supersample: 4             # fractional-coverage rasterization factor
+
+alignment:
+  search_px: 6             # +/- px searched for OSM->image offset
+  step_px: 0.5
+  block_px: 1024
+  min_points_per_block: 250
+  phase_corr_block_px: 1024
+
+detectability:
+  null_shifts: 12          # permutation null per way
+  null_shift_range_px: [8, 14]
+  min_way_length_px: 8     # ignore ways shorter than ~75 m
+  reliable_fraction: 0.80  # a width bin is "reliable" if >= this fraction of ways are detected
+
+review:
+  n_locations: 40
+  seed: 20260401
+  window_px: 48

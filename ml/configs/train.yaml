@@ -1,0 +1,39 @@
+# Training-data build + model settings. Every value here is an ASSUMPTION or a design choice,
+# not a measurement. Nothing in this file claims accuracy.
+
+labels:
+  source: OSM major roads (motorway, trunk, primary, secondary, tertiary) from the PBF snapshot
+  # A pixel is "road" when >= this fraction of it is covered by the buffered OSM way.
+  # Widths are 5-10 m on a 10 m pixel, so most road pixels are mixed. 0.25 keeps thin roads
+  # connected; 0.5 would drop about half of them. ASSUMPTION, untuned.
+  positive_coverage: 0.25
+  # Pixels with 0 < coverage < positive_coverage are ambiguous -> excluded from the loss ("ignore").
+  ignore_ambiguous: true
+  # Tunnels are not visible from space -> excluded from the loss, never positive.
+  ignore_tunnels: true
+  ignore_value: 255
+  min_valid_obs: 3          # composite pixels with fewer clear observations are ignored
+
+tiles:
+  size_px: 256
+  block_tiles: 4            # a geographic block = 4 x 4 tiles (1024 px ~ 10.2 km)
+  split_fractions: { train: 0.70, val: 0.15, test: 0.15 }   # of BLOCKS, not tiles
+  seed: 20260401
+  min_road_px_val_test_block: 1500   # val/test blocks must contain some road to be informative
+  drop_train_neighbours_of_eval: true  # remove train tiles touching a val/test tile (leakage guard)
+  min_valid_fraction: 0.9
+
+model:
+  architecture: Unet
+  encoder: resnet34
+  encoder_weights: imagenet   # RGB-pretrained; the 4-band input adapts the first conv (NIR is new)
+  in_channels: 4              # B2, B3, B4, B8
+  loss: "masked soft-Dice + masked BCE (ignore pixels excluded)"
+  train_year: 2024            # train on 2024 imagery ONLY
+
+change:
+  # Heuristic comparison of two predicted masks. All ASSUMPTIONS, untuned, unvalidated.
+  tolerance_px: 2             # registration + label-position slack (alignment is unknown; see FEASIBILITY)
+  min_component_px: 12        # ~1200 m^2 at 10 m; smaller blobs are discarded as noise
+  p_present: 0.5              # threshold for "road present" (replaced by the val-chosen threshold if provided)
+  p_absent: 0.2               # the other epoch must be below this to call a road new/missing

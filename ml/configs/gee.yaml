@@ -1,0 +1,20 @@
+# Google Earth Engine composite settings (matched 2019 vs 2024, dry season).
+project: terravex-ee                    # Cloud project registered for Earth Engine
+
+collection: COPERNICUS/S2_SR_HARMONIZED          # Level-2A surface reflectance, baseline-harmonised
+cloud_prob_collection: COPERNICUS/S2_CLOUD_PROBABILITY
+bands: [B2, B3, B4, B8]                          # blue, green, red, NIR (all native 10 m)
+season: { start_month: 1, end_month: 3 }         # Jan-Mar = Bengaluru dry season (months inclusive)
+years: [2019, 2024]
+coverage_check_years: [2018, 2019, 2024]         # 2018 only to document L2A coverage
+
+# Cloud / shadow masking, identical for both years
+cloud_prob_max: 40                               # s2cloudless probability (%) above this is masked
+scl_mask_classes: [3, 8, 9, 10, 11]              # shadow, cloud medium/high, cirrus, snow/ice
+min_valid_obs: 3                                 # pixels with fewer clear observations are flagged in QA
+
+# Export grid: native Sentinel-2 grid in UTM 43N, 10 m, no resampling
+crs: EPSG:32643
+scale_m: 10
+tile_px: 1500                                    # 1500x1500 px x 5 bands x uint16 ~= 22 MB < 50 MB request cap
+reflectance_scale: 10000                         # stored as uint16 = reflectance * 10000

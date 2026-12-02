@@ -1,0 +1,163 @@
+{
+  "D1_npz_matches_rasters": {
+    "train": {
+      "tiles": 169,
+      "image_mismatch": 0,
+      "label_mismatch": 0,
+      "georef_mismatch": 0
+    },
+    "val": {
+      "tiles": 40,
+      "image_mismatch": 0,
+      "label_mismatch": 0,
+      "georef_mismatch": 0
+    },
+    "test": {
+      "tiles": 48,
+      "image_mismatch": 0,
+      "label_mismatch": 0,
+      "georef_mismatch": 0
+    }
+  },
+  "D2_vector_vs_stored_label_IoU": {
+    "tiles": 24,
+    "min": 0.0,
+    "median": 1.0
+  },
+  "D3_orientation_lift_mean_ridge_at_label_over_tile_mean": {
+    "identity": 1.0231,
+    "transpose": 1.0143,
+    "flipud": 1.0065,
+    "fliplr": 0.9997,
+    "rot90": 1.0081,
+    "rot180": 0.9964,
+    "rot270": 0.9953
+  },
+  "D3_shift_lift": {
+    "lift_at_zero": 1.022226333618164,
+    "best_shift_px(dx,dy)": [
+      3,
+      -2
+    ],
+    "lift_at_best": 1.1435884237289429,
+    "lift_ring_8px_mean": 1.0606864427818972
+  },
+  "D4_normalisation_and_split_shift": {
+    "train": {
+      "norm_mean_per_band": [
+        0.0,
+        0.0,
+        -0.0,
+        -0.0
+      ],
+      "norm_std_per_band": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "nan_or_inf": 0,
+      "raw_reflectance_mean": [
+        0.0683,
+        0.0978,
+        0.1292,
+        0.249
+      ],
+      "road_share_of_labelled": 0.0155
+    },
+    "val": {
+      "norm_mean_per_band": [
+        0.451,
+        0.382,
+        0.261,
+        0.014
+      ],
+      "norm_std_per_band": [
+        1.271,
+        1.202,
+        1.045,
+        0.928
+      ],
+      "nan_or_inf": 0,
+      "raw_reflectance_mean": [
+        0.0807,
+        0.1103,
+        0.1427,
+        0.2498
+      ],
+      "road_share_of_labelled": 0.0231
+    },
+    "test": {
+      "norm_mean_per_band": [
+        -0.063,
+        -0.028,
+        0.028,
+        0.168
+      ],
+      "norm_std_per_band": [
+        0.857,
+        0.876,
+        0.933,
+        0.838
+      ],
+      "nan_or_inf": 0,
+      "raw_reflectance_mean": [
+        0.0666,
+        0.0969,
+        0.1307,
+        0.258
+      ],
+      "road_share_of_labelled": 0.0154
+    }
+  },
+  "D5_univariate_AUC_val(0.5=no signal)": {
+    "all_classes": {
+      "luminance": 0.541,
+      "NIR": 0.324,
+      "NDVI": 0.36,
+      "ridge_luminance": 0.51,
+      "ridge_NIR": 0.573,
+      "local_std_5x5": 0.639
+    },
+    "motorway_trunk_primary": {
+      "luminance": 0.506,
+      "NIR": 0.127,
+      "NDVI": 0.162,
+      "ridge_luminance": 0.509,
+      "ridge_NIR": 0.673,
+      "local_std_5x5": 0.617
+    }
+  },
+  "D6_F1_ceiling_of_a_PERFECT_detector_that_is_k_px_off_the_label": {
+    "shift_0px": {
+      "strict_F1": 1.0,
+      "relaxed_1px_F1": 1.0
+    },
+    "shift_1px": {
+      "strict_F1": 0.552,
+      "relaxed_1px_F1": 0.998
+    },
+    "shift_2px": {
+      "strict_F1": 0.323,
+      "relaxed_1px_F1": 0.794
+    },
+    "shift_3px": {
+      "strict_F1": 0.245,
+      "relaxed_1px_F1": 0.551
+    },
+    "shift_4px": {
+      "strict_F1": 0.196,
+      "relaxed_1px_F1": 0.439
+    }
+  },
+  "D7_v1_training_budget": {
+    "train_tiles": 169,
+    "batch": 16,
+    "optimizer_steps_per_epoch": 10,
+    "max_epochs": 60,
+    "max_total_steps": 600,
+    "early_stop_patience_epochs": 12,
+    "steps_if_stopped_at_patience_floor": 130,
+    "checkpoint_rule": "val F1 at fixed threshold 0.5"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "grid_px": [
+    5136,
+    4254
+  ],
+  "pixel_m": 10.0,
+  "road_px": 357698,
+  "road_px_share": 0.016371708796705173,
+  "ignore_px": 94445,
+  "ignore_px_share": 0.004322713678311928,
+  "coverage_px": {
+    "any": 451040,
+    "ge_0.25": 357698,
+    "ge_0.5": 234799,
+    "ge_0.95": 5095
+  },
+  "tunnel_ways": 64,
+  "positive_coverage_threshold": 0.25,
+  "width_assumption_m": {
+    "tertiary": 6.5,
+    "primary": 10.0,
+    "secondary": 8.0,
+    "trunk": 6.5,
+    "motorway": 9.75
+  },
+  "narrow_roads_by_class": {
+    "motorway": {
+      "ways": 104,
+      "length_km": 61.4,
+      "len_frac_width_lt_1px": 1.0,
+      "len_frac_width_lt_1.5px": 1.0
+    },
+    "primary": {
+      "ways": 873,
+      "length_km": 566.4,
+      "len_frac_width_lt_1px": 0.505,
+      "len_frac_width_lt_1.5px": 1.0
+    },
+    "secondary": {
+      "ways": 1074,
+      "length_km": 572.2,
+      "len_frac_width_lt_1px": 0.997,
+      "len_frac_width_lt_1.5px": 1.0
+    },
+    "tertiary": {
+      "ways": 3039,
+      "length_km": 2623.3,
+      "len_frac_width_lt_1px": 0.999,
+      "len_frac_width_lt_1.5px": 1.0
+    },
+    "trunk": {
+      "ways": 587,
+      "length_km": 343.2,
+      "len_frac_width_lt_1px": 0.991,
+      "len_frac_width_lt_1.5px": 0.996
+    }
+  },
+  "note_narrow": "Widths are assumptions (lanes tag x 3.25 m, else class default). A road narrower than ~1.5 px is unlikely to be separable from its surroundings.",
+  "alignment": {
+    "blocks_total": 29,
+    "blocks_confident_peak_z_ge_5": 0,
+    "peak_z_range": [
+      1.3394618034362793,
+      4.566490173339844
+    ],
+    "dx_range_px": [
+      -5.0,
+      6.0
+    ],
+    "dy_range_px": [
+      -6.0,
+      5.0
+    ],
+    "median_gain_vs_zero": 1.1434351205825806,
+    "verdict": "INCONCLUSIVE: no consistent offset; treat label position as uncertain by several px"
+  },
+  "alignment_review_crops": 8
+}

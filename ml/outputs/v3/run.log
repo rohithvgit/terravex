@@ -1,0 +1,17 @@
+variant B_mtp_dilate1 (v3 both years); threshold 0.500; tolerance 2 px; min component 12 px; p_absent 0.2
+predicted road share: 2019 0.87%  2024 0.93%  (2024/2019 = 1.07x)
+358 candidates before flagging
+sensitivity (2019 threshold lowered to 0.333 so 2019 predicts as much road as 2024): {'new_road': 167, 'missing_road': 112, 'modified_widening': 46, 'modified_narrowing': 41}
+
+========================================================================================
+CANDIDATES (unreviewed model output; no accuracy claimed)
+========================================================================================
+type                    count     km~  any flag  no flag   both-yrs  water  cloud  field  not_lin  OSM-2026
+new_road                  179    67.2       154       25        132      0      1      8       79         0
+missing_road              102    38.2       100        2         93      0      2      3       44        82
+modified_widening          42     4.1        40        2         35      2      1      3       34         0
+modified_narrowing         35     3.4        35        0         27      1      2      1       31        30
+
+year bias: 2024 has 1.07x the predicted road of 2019, so 'new road' candidates are probably inflated.
+frontend v1 lines written: 323 (narrowing candidates, 35, have no v1 type; they are only in the polygon file)
+Flags are untuned heuristics: a flagged candidate needs checking first; an unflagged one is not confirmed.

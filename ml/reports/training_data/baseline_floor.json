@@ -1,0 +1,65 @@
+{
+  "NOTE": "diagnostic floor vs OSM weak labels on VAL; not accuracy; test untouched",
+  "results": {
+    "all_classes | NIR (low=road)": {
+      "threshold_chosen_on_train": -0.179,
+      "train_F1": 0.049,
+      "val_F1": 0.136,
+      "val_precision": 0.095,
+      "val_recall": 0.239,
+      "val_relaxed_F1_mean_over_tiles": 0.134,
+      "val_base_rate": 0.0231,
+      "val_chance_F1_same_predicted_share": 0.033
+    },
+    "all_classes | NDVI (low=road)": {
+      "threshold_chosen_on_train": -0.1368,
+      "train_F1": 0.085,
+      "val_F1": 0.096,
+      "val_precision": 0.057,
+      "val_recall": 0.313,
+      "val_relaxed_F1_mean_over_tiles": 0.127,
+      "val_base_rate": 0.0231,
+      "val_chance_F1_same_predicted_share": 0.039
+    },
+    "all_classes | local_std_5x5 (high=road)": {
+      "threshold_chosen_on_train": 0.0224,
+      "train_F1": 0.049,
+      "val_F1": 0.065,
+      "val_precision": 0.035,
+      "val_recall": 0.456,
+      "val_relaxed_F1_mean_over_tiles": 0.134,
+      "val_base_rate": 0.0231,
+      "val_chance_F1_same_predicted_share": 0.043
+    },
+    "motorway_trunk_primary | NIR (low=road)": {
+      "threshold_chosen_on_train": -0.1666,
+      "train_F1": 0.048,
+      "val_F1": 0.13,
+      "val_precision": 0.074,
+      "val_recall": 0.545,
+      "val_relaxed_F1_mean_over_tiles": 0.095,
+      "val_base_rate": 0.0045,
+      "val_chance_F1_same_predicted_share": 0.008
+    },
+    "motorway_trunk_primary | NDVI (low=road)": {
+      "threshold_chosen_on_train": -0.1273,
+      "train_F1": 0.065,
+      "val_F1": 0.051,
+      "val_precision": 0.026,
+      "val_recall": 0.64,
+      "val_relaxed_F1_mean_over_tiles": 0.05,
+      "val_base_rate": 0.0045,
+      "val_chance_F1_same_predicted_share": 0.009
+    },
+    "motorway_trunk_primary | local_std_5x5 (high=road)": {
+      "threshold_chosen_on_train": 0.0225,
+      "train_F1": 0.012,
+      "val_F1": 0.013,
+      "val_precision": 0.007,
+      "val_recall": 0.447,
+      "val_relaxed_F1_mean_over_tiles": 0.019,
+      "val_base_rate": 0.0045,
+      "val_chance_F1_same_predicted_share": 0.009
+    }
+  }
+}

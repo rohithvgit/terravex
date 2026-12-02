@@ -1,0 +1,47 @@
+{
+  "seed": 20260402,
+  "source": "raw Sentinel-2 L2A Jan-Mar composites 2019 + 2024 (s2raw_*.tif)",
+  "sampled_only_from": "test blocks",
+  "segmentation": {
+    "windows": 40,
+    "window_px": 64,
+    "per_stratum_target": 8,
+    "per_stratum_obtained": {
+      "motorway+trunk": 8,
+      "primary": 8,
+      "secondary": 8,
+      "tertiary": 8,
+      "no mapped major road": 8
+    },
+    "design": "purposive stratified sample: report per stratum, not as a population estimate"
+  },
+  "change": {
+    "windows": 40,
+    "window_px": 96,
+    "population_windows": 137,
+    "activity_cut_p75": 0.02175319567322731,
+    "strata": {
+      "high_difference": {
+        "population": 35,
+        "sampled": 20,
+        "inclusion_probability": 0.5714285714285714
+      },
+      "low_difference": {
+        "population": 102,
+        "sampled": 20,
+        "inclusion_probability": 0.19607843137254902
+      }
+    },
+    "design": "model-free; stratified by radiometric difference; use inclusion_probability to weight estimates",
+    "median_offset_removed_rgb": [
+      -0.0013999976217746735,
+      -0.003299996256828308,
+      -0.006599992513656616
+    ]
+  },
+  "display": {
+    "tc_stretch_from": "2024 2-98 pct per band, applied to both years",
+    "panels": "true colour R=B4 G=B3 B=B2; NIR false colour R=B8 G=B4 B=B3"
+  },
+  "not_pre_filled": true
+}

@@ -1,0 +1,51 @@
+{
+  "seed": 20260401,
+  "tile_px": 256,
+  "block_tiles": 4,
+  "blocks": {
+    "total": 20,
+    "train": 14,
+    "val": 3,
+    "test": 3
+  },
+  "dropped_train_tiles_touching_eval": 55,
+  "dropped_val_tiles_touching_test": 8,
+  "dropped_low_valid": 0,
+  "edge_discarded_px": [
+    16,
+    158
+  ],
+  "splits": {
+    "train": {
+      "tiles": 169,
+      "tiles_with_road": 166,
+      "road_px": 171194,
+      "road_share_of_labelled_px": 0.015520433702533754,
+      "ignore_px": 45351
+    },
+    "val": {
+      "tiles": 40,
+      "tiles_with_road": 40,
+      "road_px": 60071,
+      "road_share_of_labelled_px": 0.023060938292382645,
+      "ignore_px": 16559
+    },
+    "test": {
+      "tiles": 48,
+      "tiles_with_road": 48,
+      "road_px": 48284,
+      "road_share_of_labelled_px": 0.015410418405434691,
+      "ignore_px": 12523
+    }
+  },
+  "crs": "EPSG:32643",
+  "origin_ul": [
+    725250.0,
+    1480590.0
+  ],
+  "WARNINGS": [
+    "val has 40 tiles and test 48: any metric from them will be noisy",
+    "metrics on these splits compare predictions with OSM WEAK labels, not independent ground truth",
+    "road pixels are a very small share of all pixels (severe class imbalance)"
+  ]
+}

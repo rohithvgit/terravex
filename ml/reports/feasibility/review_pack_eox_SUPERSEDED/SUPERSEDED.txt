@@ -1,0 +1,2 @@
+SUPERSEDED. This was the first review pack, built from EOX display composites (15 windows, sampled anywhere, not restricted to test blocks).
+Use ml/reports/review_pack_v2/ instead. This folder is kept only for reference; nothing in it was filled in.
