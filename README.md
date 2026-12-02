@@ -2,7 +2,7 @@
 
 **Road change monitoring from satellite images** (Bengaluru–Tumkur corridor, Karnataka, India)
 
-TERRAVEX is a research prototype. It trains a U-Net to find major roads in free Sentinel-2 satellite images, compares 2019 with 2024 to flag *possible* new, missing and widened roads, and shows the results on a 3D web globe.
+TERRAVEX is a research prototype. It trains a U-Net to find major roads in free Sentinel-2 satellite images, compares 2019 with 2024 to flag *possible* new, missing and widened roads (plus an unvalidated road-surface reflectance indicator), and shows the results on a 3D web globe.
 
 > **Status: unreviewed model output.** The road model is measured against OpenStreetMap labels (agreement, not true accuracy). The change candidates have **not** been verified by people, and many are false. Read the Limitations section before using any number.
 
@@ -34,7 +34,7 @@ flowchart LR
 | Road model v1 (failed attempt) | F1 0.039 | Under-trained; diagnosed and fixed in v2 |
 | Predicted road share (v3) | 0.87% of pixels in 2019, 0.93% in 2024 | 2024 has 1.07x more predicted road (v2 was 1.57x) |
 | Stability test (v3) | Lowering the 2019 threshold to match road share: 179 new / 102 missing become 167 / 112 | Much more stable than v2 (197 / 58 became 166 / 183) |
-| Change candidates (v3) | 358 in total, 323 shown on the site: 179 new, 102 missing, 42 widened (35 narrowed are only in the polygon file) | Unreviewed |
+| Change candidates (v3) | 358 in total. The site shows 341: 179 new, 102 missing, 42 widened and 18 surface-indicator segments (35 narrowed are only in the polygon file) | Unreviewed |
 | Candidates with no warning flag (v3) | 29 (25 new-road) | Not the same as confirmed |
 | Road surface change indicator (proxy) | 18 of 1,140 road segments (~300 m) flagged: 12 darker, 6 brighter than their surroundings in 2024 vs 2019 | Unvalidated reflectance proxy (brightness + near infrared vs a ring of nearby pixels, robust z >= 2 on both, stable surroundings). The z-scores are close to a bell curve, so most of this signal is probably noise; cannot see potholes or cracks. `ml/scripts/22_surface_change.py` |
 | Accuracy of the changes | **Not measured** | No independent human review yet |
@@ -75,4 +75,4 @@ Contains modified Copernicus Sentinel data. Map data from OpenStreetMap contribu
 
 ## Next steps
 
-Review candidates with a second reviewer; train one model on both years to remove the year bias; compare against simple baselines; test on a second region; deploy publicly.
+Review candidates with a second reviewer (this gives the first real precision figure); collect labelled data and finer imagery to validate road-surface condition; reduce the remaining year bias (for example with 2019 labels from historical OSM); compare against simple baselines; test on a second region; deploy publicly.
